@@ -1,0 +1,365 @@
+@import "tailwindcss";
+
+/* Brand tokens (mirror brand/brand.config.ts colours). */
+@theme {
+  --color-cream: #f5ecdf;
+  --color-dough: #e7c9a0;
+  --color-caramel: #c98a4b;
+  --color-cocoa: #6b4329;
+  --color-chocolate: #3a2316;
+  --color-espresso: #24160e;
+  --color-milk: #fbf7f0;
+  --color-accent: #d9572b;
+  --color-pistachio: #8fa34a;
+
+  --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
+  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+
+  --ease-goo: cubic-bezier(0.22, 1.2, 0.36, 1);
+  --ease-out-soft: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Tiles sit on the counter: a tight contact shadow, then a soft warm one. */
+  --shadow-tile: 0 2px 4px -1px rgb(58 35 22 / 0.1), 0 14px 24px -12px rgb(58 35 22 / 0.28), 0 32px 48px -28px rgb(58 35 22 / 0.45);
+  --shadow-tile-lift: 0 3px 6px -1px rgb(58 35 22 / 0.12), 0 22px 34px -14px rgb(58 35 22 / 0.34), 0 46px 64px -30px rgb(58 35 22 / 0.55);
+  --shadow-tile-dark: 0 2px 4px -1px rgb(0 0 0 / 0.25), 0 20px 34px -14px rgb(0 0 0 / 0.55);
+
+  --animate-shake: shake 0.35s ease-in-out;
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-4px) rotate(-1deg); }
+    40% { transform: translateX(4px) rotate(1deg); }
+    60% { transform: translateX(-3px); }
+    80% { transform: translateX(2px); }
+  }
+}
+
+@layer base {
+  :root {
+    --tx: 0;
+    --ty: 0;
+    color-scheme: light;
+  }
+  html {
+    background: var(--color-cream);
+    color: var(--color-espresso);
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01";
+  }
+  html.is-loading,
+  html.is-loading body {
+    overflow: hidden;
+  }
+  ::selection {
+    background: var(--color-caramel);
+    color: var(--color-milk);
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  details > summary::-webkit-details-marker {
+    display: none;
+  }
+}
+
+@layer components {
+  /* Product cards: columns come from the space available, not fixed
+     breakpoints — one large card on phones, then 2 / 3 / 4 as room allows. */
+  .product-grid {
+    display: grid;
+    gap: clamp(0.875rem, 2.2vw, 1.25rem);
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 16.5rem), 1fr));
+  }
+
+  .container-x {
+    width: 100%;
+    max-width: 80rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+  @media (min-width: 768px) {
+    .container-x { padding-inline: 2.5rem; }
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 3rem;
+    padding: 0.75rem 1.4rem;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    letter-spacing: 0.01em;
+    transition: transform 0.25s var(--ease-out-soft), background-color 0.25s, color 0.25s, box-shadow 0.25s;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn-primary {
+    background: var(--color-espresso);
+    color: var(--color-milk);
+    box-shadow: 0 10px 24px -12px rgb(36 22 14 / 0.6);
+  }
+  .btn-primary:hover { background: var(--color-chocolate); transform: translateY(-1px); }
+  .btn-ghost {
+    border: 1.5px solid currentColor;
+  }
+  .btn-ghost:hover { background: rgb(255 255 255 / 0.12); }
+  .btn-accent { background: var(--color-accent); color: #fff; }
+  .btn-accent:hover { filter: brightness(1.06); transform: translateY(-1px); }
+
+  .eyebrow {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  .display {
+    font-family: var(--font-display);
+    font-variation-settings: "SOFT" 100, "WONK" 0;
+    letter-spacing: -0.02em;
+    line-height: 0.98;
+  }
+
+  /* Prose for journal / about */
+  .prose-bakery h2 {
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    line-height: 1.15;
+    margin-top: 2.2rem;
+    margin-bottom: 0.6rem;
+  }
+  .prose-bakery p {
+    font-size: 1.075rem;
+    line-height: 1.7;
+    color: rgb(36 22 14 / 0.82);
+  }
+}
+
+/* ---------- Two-voice type ----------
+   Scene headings and the wordmark pair Fraunces at its two extremes: a
+   light, wonky italic that reads like the lead-in, then a black, tightly
+   set roman that carries the claim. */
+.hero-title {
+  font-family: var(--font-display);
+  line-height: 0.86;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.hero-title .soft,
+.wordmark .soft {
+  font-style: italic;
+  font-weight: 300;
+  font-variation-settings: "SOFT" 100, "WONK" 1, "opsz" 144;
+}
+.hero-title .soft {
+  display: block;
+  font-size: 0.56em;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  margin-bottom: 0.08em;
+}
+.hero-title .bold,
+.wordmark .bold {
+  font-weight: 900;
+  font-variation-settings: "SOFT" 30, "WONK" 0, "opsz" 144;
+}
+.hero-title .bold { display: block; letter-spacing: -0.045em; }
+.wordmark { font-family: var(--font-display); letter-spacing: -0.02em; }
+
+/* Film grain over the whole page: the texture of flour and kraft paper,
+   and it also hides where footage backdrops meet the scene colour. */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  pointer-events: none;
+  opacity: 0.32;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 220px 220px;
+}
+
+/* ---------- Scroll story ---------- */
+.scene-step {
+  grid-area: stack;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.5s var(--ease-out-soft), transform 0.6s var(--ease-out-soft);
+  pointer-events: none;
+}
+.scene-step[data-active="true"] {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+
+/* ---------- Product card interactions ---------- */
+.stage {
+  transform-style: preserve-3d;
+  transform: rotateX(var(--rx, 0deg)) rotateY(calc(var(--ry, 0deg) + var(--flip, 0) * 180deg)) rotateZ(var(--rz, 0deg));
+  transition: transform 0.6s var(--ease-out-soft);
+}
+.stage.is-tracking { transition: transform 0.12s linear; }
+.layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  -webkit-user-drag: none;
+  user-select: none;
+  pointer-events: none;
+  transition: transform 0.7s var(--ease-goo), opacity 0.5s ease, clip-path 0.5s ease;
+}
+.half-l { clip-path: polygon(0 0, 52% 0, 47% 14%, 54% 28%, 46% 42%, 53% 57%, 45% 71%, 52% 85%, 48% 100%, 0 100%); }
+.half-r { clip-path: polygon(52% 0, 100% 0, 100% 100%, 48% 100%, 52% 85%, 45% 71%, 53% 57%, 46% 42%, 54% 28%, 47% 14%); }
+.center-layer { transform: scale(0.55); opacity: 0; }
+[data-broken="true"] .half-l { transform: translateX(-17%) translateY(2%) rotate(-9deg); }
+[data-broken="true"] .half-r { transform: translateX(17%) translateY(-1%) rotate(8deg); }
+[data-broken="true"] .center-layer { transform: scale(0.78); opacity: 1; }
+.lid-layer { transform-origin: 70% 60%; }
+.lid-center { opacity: 1; transform: none; }
+[data-broken="true"] .lid-layer { transform: translate(14%, -34%) rotate(-16deg); }
+.face { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.face-back { transform: rotateY(180deg); }
+[data-interaction="reveal"][data-broken="true"] .stage { --flip: 1; }
+
+.crumb {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--s, 8px);
+  height: var(--s, 8px);
+  border-radius: 3px;
+  background: var(--c, #b98559);
+  opacity: 0;
+  transform: translate(-50%, -50%);
+  transition: transform 0.8s var(--ease-out-soft), opacity 0.8s ease;
+}
+[data-broken="true"] .crumb {
+  opacity: 1;
+  transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) rotate(var(--r));
+}
+
+.hold-ring circle.progress {
+  stroke-dasharray: 145;
+  stroke-dashoffset: 145;
+}
+.hold-ring[data-holding="true"] circle.progress {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset var(--hold, 600ms) linear;
+}
+
+/* ---------- Scene footage ----------
+   Real footage carries its own studio backdrop. A radial feather melts its
+   edges into the scene's tweening background, and tilt / mouse adds a few
+   pixels of parallax so the product feels like it sits in the page. */
+/* Footage square (iPad and up). The product fills roughly the middle 60%
+   of each frame, so the square is as tall as the viewport or more, bleeding
+   into the copy column and off the edges as feathered backdrop. */
+.scene-stage {
+  width: min(124svh, 86vw);
+}
+
+/* Phones: no scroll animation. Only the scene's mobile step is shown, as
+   ordinary static copy, followed by a still. */
+@media (max-width: 767.98px) {
+  .scene-step:not([data-mobile="true"]) { display: none; }
+  .scene-step[data-mobile="true"] { opacity: 1; transform: none; pointer-events: auto; }
+}
+.still {
+  -webkit-mask-image: radial-gradient(closest-side, #000 66%, transparent 100%);
+  mask-image: radial-gradient(closest-side, #000 66%, transparent 100%);
+}
+
+.footage {
+  -webkit-mask-image: radial-gradient(closest-side, #000 var(--feather, 62%), transparent 100%);
+  mask-image: radial-gradient(closest-side, #000 var(--feather, 62%), transparent 100%);
+  transform: translate3d(calc(var(--tx) * 6px), calc(var(--ty) * 4px), 0);
+  transition: transform 0.4s var(--ease-out-soft);
+}
+
+/* ---------- One-time entrances ----------
+   See RevealOnView. Hidden only while the script is there to show them;
+   keyboard focus always wins. */
+.reveal-on [data-reveal]:not([data-revealed], :focus-within) { opacity: 0; }
+/* Tiles grow from their base, like dough proofing. */
+[data-reveal="tile"] { transform-origin: 50% 100%; }
+
+/* ---------- Reviews carousel ---------- */
+.marquee {
+  /* Room for the tile shadows, which overflow vertically. */
+  padding-block: 2rem 3.5rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  touch-action: pan-y;
+  user-select: none;
+  cursor: grab;
+  /* Cards melt away at both edges instead of being cut by the screen. */
+  --fade: clamp(1.25rem, 6vw, 6rem);
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent);
+  mask-image: linear-gradient(to right, transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent);
+}
+.marquee:active { cursor: grabbing; }
+.marquee-track { display: flex; width: max-content; }
+/* The gap is part of the item, so one set of cards is exactly 1/copies wide
+   and the loop has no jump. */
+.marquee-item { width: min(82vw, 23rem); padding-right: 1.25rem; flex-shrink: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .marquee:has([data-running="true"]) { overflow-x: clip; }
+  .marquee-track[data-running="true"] { animation: marquee linear infinite; will-change: transform; }
+}
+@keyframes marquee { to { transform: translate3d(calc(-100% / var(--copies)), 0, 0); } }
+/* Reduced motion: an ordinary row to swipe, one of each card. */
+@media (prefers-reduced-motion: reduce) {
+  .marquee { touch-action: auto; padding-inline: 1.25rem; }
+  .marquee-item[aria-hidden="true"], .marquee-toggle { display: none; }
+}
+
+/* ---------- Loader ---------- */
+.bite { transform-box: fill-box; transform-origin: center; transform: scale(0); animation: bite 4.2s infinite var(--ease-out-soft); }
+@keyframes bite {
+  0% { transform: scale(0); }
+  6%, 72% { transform: scale(1); }
+  84%, 100% { transform: scale(0); }
+}
+.loader-crumb { opacity: 0; animation: crumb-fall 4.2s infinite ease-in; }
+@keyframes crumb-fall {
+  0% { opacity: 0; transform: translate(0, 0); }
+  2% { opacity: 1; }
+  18% { opacity: 0; transform: translate(var(--dx, 0px), 70px) rotate(120deg); }
+  100% { opacity: 0; }
+}
+.loader-cookie { animation: wobble 4.2s infinite ease-in-out; transform-origin: center; transform-box: fill-box; }
+@keyframes wobble {
+  0%, 100% { transform: rotate(-3deg); }
+  50% { transform: rotate(3deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.12s !important;
+  }
+  .bite, .loader-crumb, .loader-cookie { animation: none !important; }
+  .scene-step { transform: none !important; }
+  .footage { transform: none !important; }
+}
+
+/* Hide scrollbars on horizontal rails while keeping them scrollable */
+.rail {
+  scrollbar-width: none;
+  /* Rails bleed to the screen edge; snapping keeps the page margin. */
+  scroll-padding-inline: 1.25rem;
+}
+.rail::-webkit-scrollbar { display: none; }

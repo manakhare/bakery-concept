@@ -1,0 +1,12 @@
+{
+  "id": "coffee",
+  "ext": "webp",
+  "still": "/sequences/coffee/still.webp",
+  "sets": {
+    "desktop": {
+      "count": 60,
+      "size": 1152,
+      "base": "/sequences/coffee/desktop/"
+    }
+  }
+}

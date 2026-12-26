@@ -1,0 +1,12 @@
+{
+  "id": "tub",
+  "ext": "webp",
+  "still": "/sequences/tub/still.webp",
+  "sets": {
+    "desktop": {
+      "count": 60,
+      "size": 1152,
+      "base": "/sequences/tub/desktop/"
+    }
+  }
+}

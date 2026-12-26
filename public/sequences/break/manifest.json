@@ -1,0 +1,12 @@
+{
+  "id": "break",
+  "ext": "webp",
+  "still": "/sequences/break/still.webp",
+  "sets": {
+    "desktop": {
+      "count": 60,
+      "size": 1152,
+      "base": "/sequences/break/desktop/"
+    }
+  }
+}
